@@ -1,30 +1,57 @@
-# 像素预览
+# 像素预览 / Pixel Preview
 
-在画布中按 1×、2× 或 5× 预览 PNG 像素图，保留像素颜色和透明度。
+按 1×、2× 或 5× 对 PNG 像素图进行无损邻近像素放大预览，完整保留原始像素颜色与透明度。
 
-An [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) plugin, `muxi0930/pixel-preview`.
+Upscale PNG pixel art by 1×, 2×, or 5× using exact nearest-neighbor block copy, preserving RGBA pixel colors and transparency.
 
-## Develop
+An [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) v3 plugin (`muxi0930/pixel-preview`, requires OhMyGame `0.0.0-beta.6` or newer).
 
-1. `npm install`
-2. In OhMyGame, open **Plugins › Add plugin › This computer**, choose this
-   folder and turn on **Develop**. The app reloads the plugin when a file
-   changes, with the files a release includes.
-3. `npm run check` checks the package the way OhMyGame does when it's added.
+## Install / 安装
 
-Translate `locales/zh-CN.json`; until then it repeats `locales/en.json`.
+```bash
+omg plugin add muxi0930/pixel-preview
+```
 
-## Publish
+Or install from **Plugins › Discover** in OhMyGame.
 
-OhMyGame's market lists plugins released on GitHub, in a public repository
-with the topic `ohmygame-plugin` owned by the user or organization whose
-name, lowercased, is the publisher `muxi0930`. For each release:
+## Usage / 使用方式
 
-1. Raise `version` in both `package.json` and
-   `.ohmygame-plugin/plugin.json`.
-2. Publish it from OhMyGame's Plugin Builder (**Publish to GitHub**), or push
-   the tag `v<version>`: in a folder exported from OhMyGame,
-   `.github/workflows/release.yml` packs the plugin and attaches it to the
-   tag's release as a `.zip`, making the release if there isn't one.
+### Canvas & Image viewer / 画布与图片查看器
+
+Both entries are registered as OhMyGame v3 image file tools (`tool: { media: ["image"] }`):
+
+- **Canvas node context menu**: right-click any PNG image node on Canvas and choose **像素放大预览 (5×)** / **Pixel upscale (5×)** or **像素放大预览 (2×)** / **Pixel upscale (2×)**. The upscaled PNG is saved to project media and placed directly beside the source node.
+- **Image viewer bottom toolbar**: open any PNG image in the Image viewer and click **Pixel upscale (5×)** or **Pixel upscale (2×)** in the bottom action bar.
+
+### CLI / 命令行
+
+```bash
+# Default 5× upscale / 默认 5× 放大
+omg pixel-preview zoom assets/hero.png
+
+# Custom scale (1, 2, or 5) / 指定倍率（1、2 或 5）
+omg pixel-preview zoom assets/hero.png --scale 5
+omg pixel-preview zoom assets/hero.png --scale 2
+omg pixel-preview zoom assets/hero.png --scale 1
+
+# Convenience 2× command / 快捷 2× 命令
+omg pixel-preview zoom-2x assets/hero.png
+```
+
+## Develop / 开发与校验
+
+```bash
+# Validate manifest, entries, and examples / 校验插件清单、入口与示例
+omg plugin check .
+
+# Link locally with live reload / 本地热重载调试
+omg plugin dev . --yes
+```
+
+## Publish / 发布
+
+1. Bump `version` in `omg-plugin.json`.
+2. Run `omg plugin check .` to confirm there are no issues.
+3. Run `omg plugin publish .` (requires `omg github login`), or create a GitHub Release `v<version>` with `pixel-preview-<version>.tar.gz` (or no `.zip` asset, so OhMyGame's v3 Discover index picks up the source tarball within 30 minutes).
 
 Released under the [MIT License](LICENSE).
