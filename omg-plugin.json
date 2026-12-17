@@ -1,0 +1,25 @@
+{
+  "name": "pixel-preview",
+  "displayName": {
+    "en": "Pixel Preview",
+    "zh-CN": "像素预览"
+  },
+  "version": "0.2.0",
+  "minAppVersion": "0.0.0-beta.6",
+  "description": {
+    "en": "Upscale PNG pixel art by 1×, 2×, or 5× using nearest-neighbor block copy, preserving crisp pixel colors and transparency.",
+    "zh-CN": "按 1×、2× 或 5× 对 PNG 像素图进行无损邻近像素放大预览，保留原始像素颜色与透明度。"
+  },
+  "about": {
+    "en": "Creates crisp nearest-neighbor upscaled previews of PNG pixel art at 1×, 2×, or 5× scale, copying each source pixel into an exact solid block while preserving RGBA colors and alpha transparency. Trigger one-click 2× or 5× upscaling directly from any image node's context menu on Canvas or from the Image viewer bottom toolbar (placing the output right beside the original), or run via CLI with a chosen scale.",
+    "zh-CN": "以邻近像素方块复制的方式对 PNG 像素图生成 1×、2× 或 5× 清晰放大预览，完整保留 RGBA 像素颜色与透明度，不会产生插值模糊。可在画布图片节点的右键菜单或图片查看器底部工具栏中一键触发 2× / 5× 放大（输出文件自动放置在原图旁边），也可通过命令行指定倍率运行。"
+  },
+  "categories": ["art"],
+  "try": [
+    {
+      "en": "Upscale a PNG pixel art sprite in this project to a crisp 5× preview.",
+      "zh-CN": "把项目里的 PNG 像素图按 5× 放大生成清晰预览图。"
+    }
+  ],
+  "entries": "./entries.mjs"
+}
